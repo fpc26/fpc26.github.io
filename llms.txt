@@ -34,7 +34,7 @@ biodynamic planting reports for any location and date, sold per-request in USDC 
 
 ## Optional
 
-- [Kosmophytotrophia Consultation](https://kosmogrow.com/#services): human-delivered biodynamic
+- [Kosmophytotrophia Consultation](mailto:hello@kosmogrow.com): human-delivered biodynamic
   growing consultations — not a machine-actionable resource.
 - [KosmoStream app](https://kosmogrow.com/KosmoStream): the free, browser-only daily almanac.
   Excluded from crawling via `robots.txt` and has no API — use BD Reports above for anything
