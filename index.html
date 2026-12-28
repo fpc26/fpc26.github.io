@@ -95,9 +95,6 @@
               transform: translateY(-2px);
     }
 
-    /* ─── Formspree state helpers ───────────────── */
-    [data-fs-error]:empty { display: none; }
-
     /* ─── Custom scrollbar ──────────────────────── */
     ::-webkit-scrollbar { width: 5px; }
     ::-webkit-scrollbar-track { background: #060610; }
@@ -627,108 +624,27 @@
             Let's grow <span class="gradient-text">together</span>
           </h2>
           <p class="text-slate-400 text-sm sm:text-base">
-            Have a question or want to work with us? Drop a message and we'll
-            respond within one cosmic cycle (24 hours).
+            Have a question or want to work with us? Email us and we'll
+            reply within one cosmic cycle (24 hours).
           </p>
         </div>
 
-        <!-- Formspree: form-level success / error banners -->
-        <div data-fs-success style="display:none"
-             class="mb-6 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30
-                    text-emerald-400 text-center font-medium text-sm">
-          🌱 Message sent! We'll be in touch within 24 hours.
-        </div>
-        <div data-fs-error style="display:none"
-             class="mb-6 p-4 rounded-xl bg-red-500/10 border border-red-500/30
-                    text-red-400 text-center text-sm font-medium"></div>
-
-        <!-- Form card -->
-        <div class="fade-up delay-100 p-8 rounded-2xl bg-white/5 border border-white/10">
-          <form id="contact-form" novalidate>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
-              <!-- Name -->
-              <div>
-                <label for="contact-name" class="block text-sm font-medium text-slate-300 mb-2">
-                  Name <span class="text-emerald-500" aria-hidden="true">*</span>
-                </label>
-                <input type="text" id="contact-name" name="name" required
-                       placeholder="Jane Doe"
-                       data-fs-field
-                       class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10
-                              text-slate-100 placeholder-slate-500 text-sm
-                              focus:outline-none focus:border-emerald-500/50
-                              focus:ring-1 focus:ring-emerald-500/30
-                              transition-colors duration-200
-                              aria-[invalid=true]:border-red-500/50" />
-                <span data-fs-error="name" class="text-xs text-red-400 mt-1 block"
-                      aria-live="polite"></span>
-              </div>
-              <!-- Email -->
-              <div>
-                <label for="contact-email" class="block text-sm font-medium text-slate-300 mb-2">
-                  Email <span class="text-emerald-500" aria-hidden="true">*</span>
-                </label>
-                <input type="email" id="contact-email" name="email" required
-                       placeholder="jane@example.com"
-                       data-fs-field
-                       class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10
-                              text-slate-100 placeholder-slate-500 text-sm
-                              focus:outline-none focus:border-emerald-500/50
-                              focus:ring-1 focus:ring-emerald-500/30
-                              transition-colors duration-200" />
-                <span data-fs-error="email" class="text-xs text-red-400 mt-1 block"
-                      aria-live="polite"></span>
-              </div>
-            </div>
-
-            <!-- Subject -->
-            <div class="mb-5">
-              <label for="contact-subject" class="block text-sm font-medium text-slate-300 mb-2">
-                Subject <span class="text-emerald-500" aria-hidden="true">*</span>
-              </label>
-              <input type="text" id="contact-subject" name="subject" required
-                     placeholder="What's on your mind?"
-                     data-fs-field
-                     class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10
-                            text-slate-100 placeholder-slate-500 text-sm
-                            focus:outline-none focus:border-emerald-500/50
-                            focus:ring-1 focus:ring-emerald-500/30
-                            transition-colors duration-200" />
-              <span data-fs-error="subject" class="text-xs text-red-400 mt-1 block"
-                    aria-live="polite"></span>
-            </div>
-
-            <!-- Message -->
-            <div class="mb-6">
-              <label for="contact-message" class="block text-sm font-medium text-slate-300 mb-2">
-                Message <span class="text-emerald-500" aria-hidden="true">*</span>
-              </label>
-              <textarea id="contact-message" name="message" required rows="5"
-                        placeholder="Tell us about your growing goals..."
-                        data-fs-field
-                        class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10
-                               text-slate-100 placeholder-slate-500 text-sm
-                               focus:outline-none focus:border-emerald-500/50
-                               focus:ring-1 focus:ring-emerald-500/30
-                               transition-colors duration-200 resize-none"></textarea>
-              <span data-fs-error="message" class="text-xs text-red-400 mt-1 block"
-                    aria-live="polite"></span>
-            </div>
-
-            <button type="submit"
-                    data-fs-submit-btn
-                    class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400
-                           text-black font-semibold text-base transition-all duration-200
-                           shadow-lg shadow-emerald-500/25 hover:shadow-emerald-400/30
-                           disabled:opacity-60 disabled:cursor-not-allowed">
-              Send Message
-            </button>
-          </form>
-
-          <p class="text-xs text-slate-500 text-center mt-4">
-            Powered by Formspree · Your data is never sold or shared.
-          </p>
+        <!-- Contact card: one email button, address shown once below it -->
+        <div class="fade-up delay-100 p-8 rounded-2xl bg-white/5 border border-white/10 text-center">
+          <a href="mailto:hello@kosmogrow.com"
+             class="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px]
+                    px-8 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400
+                    text-black font-semibold text-base transition-all duration-200
+                    shadow-lg shadow-emerald-500/25 hover:shadow-emerald-400/30
+                    hover:-translate-y-0.5">
+            <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0
+                       00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+            Email Us!
+          </a>
+          <p class="text-slate-400 text-sm mt-5">hello@kosmogrow.com</p>
         </div>
       </div>
     </section>
@@ -811,8 +727,8 @@
               </a>
             </li>
             <li>
-              <a href="#contact"
-                 class="flex items-center gap-3 text-slate-400 hover:text-emerald-400 text-sm transition-colors duration-200">
+              <a href="mailto:hello@kosmogrow.com"
+                 class="flex items-center gap-3 min-h-[44px] text-slate-400 hover:text-emerald-400 text-sm transition-colors duration-200">
                 <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                         d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0
@@ -838,15 +754,6 @@
   </footer>
 
   <!-- ░░░ SCRIPTS ░░░ -->
-
-  <!-- Formspree @formspree/ajax CDN -->
-  <script>
-    window.formspree = window.formspree || function () {
-      (formspree.q = formspree.q || []).push(arguments);
-    };
-    formspree('initForm', { formElement: '#contact-form', formId: 'xojyebdv' });
-  </script>
-  <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
 
   <script>
   /* ============================================================
@@ -1034,5 +941,6 @@
       .catch(function () { /* transient failure — leave placeholder */ });
   }());
   </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "502e829836ad4e49a1dc443c326e7c69"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
